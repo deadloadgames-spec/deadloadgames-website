@@ -172,9 +172,9 @@ dialog.player::backdrop { background: rgba(20, 20, 20, 0.72); }
   letter-spacing: 0.03em; text-transform: uppercase; text-align: center; margin: 4px 0 6px;
 }
 .pk-line { text-align: center; font-size: 20px; margin: 0 0 46px; }
-.pk-hero { position: relative; border: 2px solid var(--ink); background: #16202c; }
+.pk-hero { position: relative; border: 2px solid var(--ink); background: #16202c; overflow: hidden; }
 .pk-hero .bg { display: block; width: 100%; height: auto; }
-.pk-hero .logo { position: absolute; right: 2%; top: 50%; width: 30%; height: auto; transform: translateY(-50%); }
+.pk-hero .logo { position: absolute; left: 2%; bottom: -14%; width: 34%; height: auto; }
 .pk-actions { text-align: center; margin: 22px 0 0; }
 .pk-actions .btn { margin: 0 6px 8px; }
 .box h3 {
@@ -292,4 +292,23 @@ dialog.player::backdrop { background: rgba(20, 20, 20, 0.72); }
 /* Phones: the press kit's pictures one to a row */
 @media (max-width: 520px) {
   .grid3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The Load Path demo on itch.io: itch's own widget (552 x 167 inside a 2 px
+   border), under the games on the home page and under the press kit's top
+   buttons. Narrow screens get a plain button instead, from 680 px down, where
+   the widget would no longer fit. */
+.demo-kicker { margin: 0 0 6px; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+.demo-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 32px; margin-top: 36px; }
+.demo-strip .demo-text { flex: 1 1 280px; }
+.demo-strip .demo-text p:last-child { margin: 0; font-size: 19px; }
+.itch-widget { display: block; width: 556px; height: 171px; max-width: 100%; border: 2px solid var(--ink); background: #fff; flex: none; }
+.itch-fallback { display: none; }
+.pk-demo { margin: 26px auto 0; width: 556px; max-width: 100%; text-align: center; }
+.pk-demo .itch-widget { margin: 0 auto; }
+.pk-demo .btn { margin: 0; }
+@media (max-width: 680px) {
+  .itch-widget { display: none; }
+  .itch-fallback { display: inline-block; }
+  .demo-strip .btn { margin: 0; }
 }
